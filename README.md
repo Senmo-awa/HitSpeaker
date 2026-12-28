@@ -4,9 +4,10 @@
 
 - modid：`hitspeaker`
 - 目标：Minecraft 1.21.11 · Fabric Loader `>=0.20.1` · Fabric API `0.141.7+1.21.11` · Java 21+
-- 仅客户端、仅适配 `mcbi.top`（SunWorld）；其他服务器自动关闭。
+- 仅客户端、仅适配烈阳之下（SunWorld）；其他服务器自动关闭。
 - 功能与 main 的 26.x 版本一致：击杀播放音乐、多首 OGG 曲目随机选曲、武器过滤、`/hitspeaker`（别名 `/dadao`）指令、手动按键、开发版日志/采集、`priority` 配置（默认 0，与 AutoRainlove 的 1 联动）。
 - 团队记功的重锤/长矛击杀需要最近 2 秒内用对应武器命中过消息中的受害者。
+- 当前曲目播放期间，多次击杀不会重新选曲或从头播放；播放结束后下一次击杀才会再次触发。
 - 发布包：`hitspeaker-1.1.0+mc1.21.11.jar`
   - [GitHub Release v1.1.0](https://github.com/Senmo-awa/HitSpeaker/releases/tag/v1.1.0)
 - 详细功能、配置和指令说明见 [main 分支 README](https://github.com/Senmo-awa/HitSpeaker/blob/main/README.md)。

@@ -127,7 +127,8 @@ public final class ConfigManager {
 
 				  // ===== 曲目 =====
 				  // 可以写 "builtin" 使用内置默认曲（The Other Side of Paradise DJ 版），
-				  // 也可以追加多个 .ogg（OGG Vorbis）绝对路径；每次击杀随机选一首播放。
+				  // 也可以追加多个 .ogg（OGG Vorbis）绝对路径；没有音乐播放时，击杀随机选一首播放。
+				  // 当前曲目播放期间，多次击杀不会重新选曲或从头播放。
 				  // 例如：["builtin", "D:/Music/歌1.ogg", "D:/Music/歌2.ogg"]
 				  // 只支持 .ogg；无效文件会被跳过，全部无效时回退到内置曲。
 				  "tracks": $TRACKS,
