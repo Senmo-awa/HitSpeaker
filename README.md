@@ -28,11 +28,11 @@
 
 | 目标版本 | 实际支持 | jar | 编译用 Fabric API |
 |---|---|---|---|
-| `1.21.11` | 1.21.11 | `hitspeaker-1.1.0+mc1.21.11.jar` | 0.141.7+1.21.11（Java 21+） |
-| `26.1` | 26.1 / 26.1.1 / 26.1.2 | `hitspeaker-1.1.0+mc26.1.jar` | 0.145.4+26.1.1（编译基准 26.1.1） |
-| `26.2` | 26.2 | `hitspeaker-1.1.0+mc26.2.jar` | 0.161.2+26.2 |
-| `26.3` | 26.3 | `hitspeaker-1.1.0+mc26.3.jar` | 0.170.0+26.3 |
-| `26.4` | 26.4 / 26.4.1 | `hitspeaker-1.1.0+mc26.4.jar` | 0.169.4+26.4（编译基准 26.4.0） |
+| `1.21.11` | 1.21.11 | `hitspeaker-1.1.1+mc1.21.11.jar` | 0.141.7+1.21.11（Java 21+） |
+| `26.1` | 26.1 / 26.1.1 / 26.1.2 | `hitspeaker-1.1.1+mc26.1.jar` | 0.145.4+26.1.1（编译基准 26.1.1） |
+| `26.2` | 26.2 | `hitspeaker-1.1.1+mc26.2.jar` | 0.161.2+26.2 |
+| `26.3` | 26.3 | `hitspeaker-1.1.1+mc26.3.jar` | 0.170.0+26.3 |
+| `26.4` | 26.4 / 26.4.1 | `hitspeaker-1.1.1+mc26.4.jar` | 0.169.4+26.4（编译基准 26.4.0） |
 
 每个 jar 的 `fabric.mod.json` 使用对应的 `~1.21.11` / `~26.1` / `~26.2` / `~26.3` / `~26.4` 依赖范围。Fabric API 请安装与你的游戏版本匹配的版本。1.21.11 的源码在 [`mc-1.21.11`](https://github.com/Senmo-awa/HitSpeaker/tree/mc-1.21.11) 分支。
 
@@ -125,13 +125,13 @@
 .\gradlew.bat build -PdevBuild=false -Pminecraft_version=26.3 -Pfabric_api_version=0.170.0+26.3 -Pmc_target=26.3
 ```
 
-去掉 `-PdevBuild=false` 即构建对应版本线的开发版。产物：`build/libs/hitspeaker-1.1.0+mc<版本>[-dev].jar`。
+去掉 `-PdevBuild=false` 即构建对应版本线的开发版。产物：`build/libs/hitspeaker-1.1.1+mc<版本>[-dev].jar`。
 
 1.21.11 版本使用分支中的构建系统：
 
 ```powershell
 git switch mc-1.21.11
-.\gradlew.bat build -PdevBuild=false   # 产物 hitspeaker-1.1.0+mc1.21.11.jar
+.\gradlew.bat build -PdevBuild=false   # 产物 hitspeaker-1.1.1+mc1.21.11.jar
 ```
 
 ## 其他
