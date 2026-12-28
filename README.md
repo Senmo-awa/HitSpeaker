@@ -1,11 +1,11 @@
 # 打到音响了 · HitSpeaker
 
-> Minecraft **26.4.1** · Fabric · 纯客户端模组  
+> Minecraft **26.1–26.4.1** · Fabric · 纯客户端模组  
 > **目前仅适配 `mcbi.top`（SunWorld）服务器**。在其他服务器会自动关闭。
 
 - 中文显示名：**打到音响了**
 - modid：`hitspeaker`
-- 当前版本：`1.0.1`（适配 Minecraft 26.4.1；开发版为 `1.0.1-dev`）
+- 当前版本：`1.1.0`（26.x 多版本；jar 文件名带 `+mc26.1` 等版本后缀）
 - 仅客户端生效，不向服务器发送数据包或聊天。
 
 ---
@@ -22,12 +22,23 @@
 
 ## 安装
 
-1. 安装 Fabric Loader（`>= 0.20.1`）、Fabric API（`0.170.1+26.4.1`）和 Java 25+。
-2. 把 `hitspeaker-1.0.1.jar` 放进 `.minecraft/mods/`。
+1. 安装 Fabric Loader（`>= 0.20.1`）、与你游戏版本对应的 Fabric API，以及 Java 25+。
+2. 按游戏版本选择对应的 jar 放进 `.minecraft/mods/`（见下表）。
 3. 启动后生成：
    - `config/hitspeaker.jsonc`：主要配置（带中文注释）
    - `config/hitspeaker-state.json`：全局开关与手动音乐开关
 4. 在“控制 → 按键绑定 → 打到音响了”里给“手动开关打到音响了 / 非适配服务器强制启用”设置按键。
+
+## 多版本
+
+| 目标版本 | 实际支持 | jar | 编译用 Fabric API |
+|---|---|---|---|
+| `26.1` | 26.1 / 26.1.1 / 26.1.2 | `hitspeaker-1.1.0+mc26.1.jar` | 0.145.4+26.1.1（编译基准 26.1.1） |
+| `26.2` | 26.2 | `hitspeaker-1.1.0+mc26.2.jar` | 0.161.2+26.2 |
+| `26.3` | 26.3 | `hitspeaker-1.1.0+mc26.3.jar` | 0.170.0+26.3 |
+| `26.4` | 26.4 / 26.4.1 | `hitspeaker-1.1.0+mc26.4.jar` | 0.169.4+26.4（编译基准 26.4.0） |
+
+每个 jar 的 `fabric.mod.json` 使用对应的 `~26.1` / `~26.2` / `~26.3` / `~26.4` 依赖范围。Fabric API 请安装与你的游戏版本匹配的版本。
 
 ## 指令
 
@@ -129,15 +140,20 @@
 环境：JDK 25，Gradle Wrapper 9.9.4。
 
 ```powershell
-.\gradlew.bat build                  # 开发版
-.\gradlew.bat build -PdevBuild=false # 发布版
+# 26.4.x（默认，编译基准 26.4.0）
+.\gradlew.bat build -PdevBuild=false
+
+# 其他 26.x 版本线
+.\gradlew.bat build -PdevBuild=false -Pminecraft_version=26.1.1 -Pfabric_api_version=0.145.4+26.1.1 -Pmc_target=26.1
+.\gradlew.bat build -PdevBuild=false -Pminecraft_version=26.2 -Pfabric_api_version=0.161.2+26.2 -Pmc_target=26.2
+.\gradlew.bat build -PdevBuild=false -Pminecraft_version=26.3 -Pfabric_api_version=0.170.0+26.3 -Pmc_target=26.3
 ```
 
-产物：`build/libs/hitspeaker-1.0.1-dev.jar` / `hitspeaker-1.0.1.jar`。
+去掉 `-PdevBuild=false` 即构建对应版本线的开发版。产物：`build/libs/hitspeaker-1.1.0+mc<版本>[-dev].jar`。
 
 ## 已知限制
 
-- 目前只适配 Minecraft 26.4.1 + Fabric，且只适配 `mcbi.top`。
+- 当前多版本覆盖 Fabric 的 Minecraft 26.1–26.4.1 稳定版；只适配 `mcbi.top`。
 - 团队记功的重锤/长矛击杀增加了“2 秒内用对应武器命中过受害者”的判断，但仍无法 100% 确认击杀者（见上文）。
 - 曲目只支持 OGG Vorbis。
 - 击杀后每次都会重新随机选曲并从头播放；如果短时间内连续击杀，会重新开始。

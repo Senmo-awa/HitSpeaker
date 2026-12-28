@@ -4,7 +4,8 @@ plugins {
 }
 
 def devBuild = providers.gradleProperty('devBuild').map { it.toBoolean() }.getOrElse(true)
-version = devBuild ? "${project.mod_version}-dev" : project.mod_version
+def mcTarget = project.mc_target.toString()
+version = "${project.mod_version}+mc${mcTarget}" + (devBuild ? "-dev" : "")
 group = project.maven_group
 
 base {
@@ -35,9 +36,10 @@ dependencies {
 processResources {
     inputs.property "version", project.version
     inputs.property "devBuild", devBuild
+    inputs.property "mc_dependency", "~${mcTarget}"
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version, "devBuild": devBuild
+        expand "version": project.version, "devBuild": devBuild, "mc_dependency": "~${mcTarget}"
     }
     filesMatching("hitspeaker-build.properties") {
         expand "devBuild": devBuild, "version": project.version
