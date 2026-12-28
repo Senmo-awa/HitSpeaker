@@ -1,0 +1,54 @@
+# gradle
+
+.gradle/
+build/
+out/
+classes/
+
+# eclipse
+
+*.launch
+
+# idea
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric
+
+run/
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# 本地开发辅助（不随项目发布）
+_reference/
+_template/
+.build*.log
+.compile*.log
+.runclient*.log
+.runclient.log
+.gensources.log
+dist/
+
+# 构建过程日志
+.dev.log
+.release.log

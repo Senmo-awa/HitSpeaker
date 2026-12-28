@@ -1,0 +1,11 @@
+{
+  "default": {
+    "subtitle": "subtitles.hitspeaker.kill",
+    "sounds": [
+      {
+        "name": "hitspeaker:default",
+        "stream": false
+      }
+    ]
+  }
+}

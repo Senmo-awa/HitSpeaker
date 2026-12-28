@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "hitspeaker",
+  "version": "${version}",
+  "name": "打到音响了",
+  "description": "纯客户端模组：在 mcbi.top（SunWorld）击杀玩家后随机播放一首音乐，支持多首自定义曲目、武器过滤与模组优先级。",
+  "authors": [
+    "Senmo"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Senmo-awa/HitSpeaker",
+    "sources": "https://github.com/Senmo-awa/HitSpeaker"
+  },
+  "license": "MIT",
+  "icon": "assets/hitspeaker/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.senmo.hitspeaker.HitSpeakerClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
