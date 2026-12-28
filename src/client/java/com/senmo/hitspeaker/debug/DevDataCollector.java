@@ -9,6 +9,7 @@ import com.senmo.hitspeaker.audio.TrackOption;
 import com.senmo.hitspeaker.audio.TrackPack;
 import com.senmo.hitspeaker.config.ConfigManager;
 import com.senmo.hitspeaker.config.HitSpeakerConfig;
+import com.senmo.hitspeaker.logic.AttackTracker;
 import com.senmo.hitspeaker.logic.HeldItemTracker;
 import com.senmo.hitspeaker.logic.HitSpeakerEngine;
 import java.nio.charset.StandardCharsets;
@@ -117,6 +118,16 @@ public final class DevDataCollector {
 			logic.addProperty("heldItem", held.id());
 			logic.addProperty("heldName", held.name());
 		}
+		JsonArray recentAttacks = new JsonArray();
+		for (AttackTracker.Attack attack : engine.attackTracker().recent(engine.tickCounter())) {
+			JsonObject a = new JsonObject();
+			a.addProperty("victim", attack.victim());
+			a.addProperty("item", attack.itemId());
+			a.addProperty("itemName", attack.itemName());
+			a.addProperty("ageTicks", engine.tickCounter() - attack.tick());
+			recentAttacks.add(a);
+		}
+		logic.add("recentAttacks", recentAttacks);
 		JsonArray tracks = new JsonArray();
 		for (TrackOption option : engine.trackManager().options()) {
 			JsonObject t = new JsonObject();

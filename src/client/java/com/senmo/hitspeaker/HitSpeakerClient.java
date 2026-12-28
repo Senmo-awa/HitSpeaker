@@ -11,11 +11,13 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.InteractionResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -65,6 +67,14 @@ public final class HitSpeakerClient implements ClientModInitializer {
 				handleMessage(message, false, true));
 		ClientReceiveMessageEvents.GAME.register((message, overlay) ->
 				handleMessage(message, overlay, false));
+
+		// 记录本地玩家 2 秒内的主手攻击，供团队记功的重锤/长矛击杀二次确认
+		AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+			if (world.isClientSide() && player == Minecraft.getInstance().player && engine != null) {
+				engine.onAttackEntity(hand, entity);
+			}
+			return InteractionResult.PASS;
+		});
 
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
 			if (engine != null) {

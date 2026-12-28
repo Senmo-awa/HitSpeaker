@@ -133,14 +133,14 @@ public final class ConfigManager {
 				  "tracks": $TRACKS,
 
 				  // ===== 击杀武器过滤 =====
-				  // false（默认）：击杀任意玩家都会播放
+				  // false（默认）：直接记在自己名字下的击杀都会播放；团队记功的重锤/长矛仍需 2 秒内命中过受害者
 				  // true：只有 allowedWeapons 里配置的武器击杀才播放（开启后默认只认“重锤”）
 				  "weaponFilterEnabled": $WEAPON_FILTER,
 				  // 可填中文武器名，也可以填物品 ID（带命名空间）。
 				  // 推荐中文：重锤、锤、矛、长矛、弓、剑、斧、三叉戟、虚空、悬崖、断线
 				  // 推荐物品 ID：minecraft:mace、minecraft:trident、minecraft:bow、minecraft:iron_sword 等
 				  // 说明：该服务器用重锤/长矛击杀时，击杀消息只显示“被红队的重锤粉碎了”，不显示玩家名；
-				  // 因此开启过滤后，这类消息只有在你在场、属于该队伍、且手中持有匹配武器时才会算作你的击杀。
+				  // 这类团队记功消息还要求你在场、属于该队伍、且最近 2 秒内用对应武器命中过消息中的受害者，才算你的击杀。
 				  "allowedWeapons": $ALLOWED_WEAPONS,
 
 				  // 队伍前缀忽略列表：用于把 [红队] 这类前缀识别为队伍标签，辅助判断团队记功的击杀消息

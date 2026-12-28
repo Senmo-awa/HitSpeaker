@@ -15,7 +15,12 @@ import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /** 打到音响了 的客户端核心状态机。 */
@@ -25,6 +30,7 @@ public final class HitSpeakerEngine {
 	private final TrackManager trackManager = new TrackManager();
 	private final KillDetector killDetector = new KillDetector();
 	private final HeldItemTracker heldItemTracker = new HeldItemTracker();
+	private final AttackTracker attackTracker = new AttackTracker();
 	private final PriorityArbiter priorityArbiter = new PriorityArbiter(PriorityArbiter.HITSPEAKER_KEY, PriorityArbiter.AUTORAINLOVE_KEY);
 
 	private ClientPacketListener lastConnection;
@@ -76,6 +82,7 @@ public final class HitSpeakerEngine {
 			trackManager.refresh(mc);
 		}
 		heldItemTracker.tick(mc, tickCounter);
+		attackTracker.prune(tickCounter);
 		handleConnection();
 
 		if (mc.level == null || mc.player == null) {
@@ -180,6 +187,7 @@ public final class HitSpeakerEngine {
 		}
 		triggerRequested = false;
 		heldItemTracker.clear();
+		attackTracker.clear();
 		serverOverrideEnabled = false;
 		lastPolicyEnabled = null;
 		policyEnabled = false;
@@ -330,7 +338,7 @@ public final class HitSpeakerEngine {
 		}
 		DebugLogger.event("kill_detected", "识别到可能的击杀消息", killData);
 
-		if (!WeaponMatcher.allows(cfg, kill, recentHeld, selfAlive)) {
+		if (!WeaponMatcher.allows(cfg, kill, recentHeld, attackTracker, tickCounter, selfAlive)) {
 			DebugLogger.event("kill_filtered", "击杀不符合武器过滤条件，忽略");
 			return;
 		}
@@ -346,6 +354,27 @@ public final class HitSpeakerEngine {
 		}
 		pendingTrigger = "击杀触发：" + text;
 		triggerRequested = true;
+	}
+
+	/**
+	 * 客户端攻击回调：只记录本地玩家主手攻击玩家的行为。
+	 * 用于给“团队记功”的重锤/长矛击杀增加“两秒内使用过武器并造成伤害”的判断。
+	 */
+	public void onAttackEntity(InteractionHand hand, Entity target) {
+		if (mc.player == null || hand != InteractionHand.MAIN_HAND || !(target instanceof Player victim) || victim == mc.player) {
+			return;
+		}
+		ItemStack stack = mc.player.getMainHandItem();
+		String itemId = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+		String itemName = stack.getHoverName().getString();
+		attackTracker.record(victim.getScoreboardName(), itemId, itemName, tickCounter);
+
+		JsonObject data = new JsonObject();
+		data.addProperty("victim", victim.getScoreboardName());
+		data.addProperty("item", itemId);
+		data.addProperty("itemName", itemName);
+		data.addProperty("tick", tickCounter);
+		DebugLogger.event("attack_damage", "本地玩家攻击了玩家", data);
 	}
 
 	// ===== 控制 =====
@@ -465,6 +494,10 @@ public final class HitSpeakerEngine {
 
 	public HeldItemTracker heldItemTracker() {
 		return heldItemTracker;
+	}
+
+	public AttackTracker attackTracker() {
+		return attackTracker;
 	}
 
 	public boolean inWorld() {
