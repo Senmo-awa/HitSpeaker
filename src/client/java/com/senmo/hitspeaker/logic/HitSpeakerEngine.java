@@ -154,7 +154,9 @@ public final class HitSpeakerEngine {
 		String reason = pendingTrigger;
 		pendingTrigger = "";
 		if (music.isPlaying()) {
-			music.stop("新的击杀触发，切换曲目");
+			lastBlockedReason = "音乐播放中，忽略新的击杀";
+			DebugLogger.event("kill_ignored_while_playing", lastBlockedReason);
+			return;
 		}
 		otherPriority = priorityArbiter.otherActivePriority();
 		if (otherPriority >= cfg.priority && otherPriority >= 0) {
@@ -344,6 +346,12 @@ public final class HitSpeakerEngine {
 		}
 		if (!ConfigManager.state().globalEnabled || !ConfigManager.state().manualMusicEnabled) {
 			DebugLogger.event("kill_ignored", "全局或手动音乐开关已关闭，忽略击杀");
+			return;
+		}
+		// 当前曲目还在播放时，新的击杀不重新选曲、不重开、不排队
+		if (music.isPlaying()) {
+			lastBlockedReason = "音乐播放中，忽略新的击杀";
+			DebugLogger.event("kill_ignored_while_playing", lastBlockedReason);
 			return;
 		}
 		int otherPriority = priorityArbiter.otherActivePriority();

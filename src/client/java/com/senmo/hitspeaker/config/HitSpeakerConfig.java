@@ -13,7 +13,7 @@ public final class HitSpeakerConfig {
 
 	/**
 	 * 曲目列表：可以填 "builtin" 使用内置默认曲，也可以填写多个 .ogg 绝对路径。
-	 * 每次击杀会从所有可用曲目中随机选择一首。
+	 * 当前没有音乐播放时，击杀会从所有可用曲目中随机选择一首；播放期间新的击杀不会重开。
 	 */
 	public List<String> tracks = new ArrayList<>(List.of("builtin"));
 
