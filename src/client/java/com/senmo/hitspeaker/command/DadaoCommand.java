@@ -8,7 +8,7 @@ import com.senmo.hitspeaker.debug.DevDataCollector;
 import com.senmo.hitspeaker.logic.HitSpeakerEngine;
 import java.nio.file.Path;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.network.chat.Component;
 
@@ -23,30 +23,30 @@ public final class DadaoCommand {
 	}
 
 	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<FabricClientCommandSource> buildRoot(String name) {
-		return ClientCommands.literal(name)
+		return ClientCommandManager.literal(name)
 				.executes(context -> status(context.getSource()))
-				.then(ClientCommands.literal("on").executes(context -> {
+				.then(ClientCommandManager.literal("on").executes(context -> {
 					engine().setGlobalEnabled(true);
 					String note = engine().policyNote();
 					context.getSource().sendFeedback(Component.literal("【打到音响了】全局功能已开启。" + (note.isEmpty() ? "" : note)));
 					return 1;
 				}))
-				.then(ClientCommands.literal("off").executes(context -> {
+				.then(ClientCommandManager.literal("off").executes(context -> {
 					engine().setGlobalEnabled(false);
 					context.getSource().sendFeedback(Component.literal("【打到音响了】全局功能已关闭。"));
 					return 1;
 				}))
-				.then(ClientCommands.literal("status").executes(context -> status(context.getSource())))
-				.then(ClientCommands.literal("reload").executes(context -> {
+				.then(ClientCommandManager.literal("status").executes(context -> status(context.getSource())))
+				.then(ClientCommandManager.literal("reload").executes(context -> {
 					engine().reloadConfig();
 					context.getSource().sendFeedback(Component.literal("【打到音响了】配置与曲目已重载。"));
 					return 1;
 				}))
-				.then(ClientCommands.literal("dump").executes(context -> dump(context.getSource())))
-				.then(ClientCommands.literal("debug")
+				.then(ClientCommandManager.literal("dump").executes(context -> dump(context.getSource())))
+				.then(ClientCommandManager.literal("debug")
 						.executes(context -> debugStatus(context.getSource()))
-						.then(ClientCommands.literal("on").executes(context -> setDebug(context.getSource(), true)))
-						.then(ClientCommands.literal("off").executes(context -> setDebug(context.getSource(), false))));
+						.then(ClientCommandManager.literal("on").executes(context -> setDebug(context.getSource(), true)))
+						.then(ClientCommandManager.literal("off").executes(context -> setDebug(context.getSource(), false))));
 	}
 
 	private static HitSpeakerEngine engine() {

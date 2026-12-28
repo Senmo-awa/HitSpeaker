@@ -1,5 +1,6 @@
 package com.senmo.hitspeaker;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.senmo.hitspeaker.command.DadaoCommand;
 import com.senmo.hitspeaker.config.ConfigManager;
 import com.senmo.hitspeaker.debug.DebugLogger;
@@ -9,7 +10,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.loader.api.FabricLoader;
@@ -17,6 +18,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.world.InteractionResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,8 +43,8 @@ public final class HitSpeakerClient implements ClientModInitializer {
 			collector = new DevDataCollector(mc, engine);
 		}
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
-		manualToggleKey = KeyMappingHelper.registerKeyMapping(
-				new KeyMapping("key.hitspeaker.manual_toggle", -1, category));
+		manualToggleKey = KeyBindingHelper.registerKeyBinding(
+				new KeyMapping("key.hitspeaker.manual_toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, category));
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> DadaoCommand.register(dispatcher));
 		registerEvents();
 		LOGGER.info("[打到音响了] 打到音响了 {} 初始化完成（{}）", BuildInfo.version(), BuildInfo.isDev() ? "开发版，本地调试采集已启用" : "发布版，不采集数据");
@@ -53,7 +55,7 @@ public final class HitSpeakerClient implements ClientModInitializer {
 			while (manualToggleKey.consumeClick()) {
 				String feedback = engine.handleManualKey();
 				if (client.player != null) {
-					client.player.sendOverlayMessage(Component.literal(feedback));
+					client.player.displayClientMessage(Component.literal(feedback), true);
 				}
 			}
 			engine.tick();

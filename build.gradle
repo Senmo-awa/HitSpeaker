@@ -1,11 +1,10 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
     id 'maven-publish'
 }
 
 def devBuild = providers.gradleProperty('devBuild').map { it.toBoolean() }.getOrElse(true)
-def mcTarget = project.mc_target.toString()
-version = "${project.mod_version}+mc${mcTarget}" + (devBuild ? "-dev" : "")
+version = "${project.mod_version}+mc${project.minecraft_version}" + (devBuild ? "-dev" : "")
 group = project.maven_group
 
 base {
@@ -29,17 +28,17 @@ loom {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
 processResources {
     inputs.property "version", project.version
     inputs.property "devBuild", devBuild
-    inputs.property "mc_dependency", "~${mcTarget}"
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version, "devBuild": devBuild, "mc_dependency": "~${mcTarget}"
+        expand "version": project.version, "devBuild": devBuild
     }
     filesMatching("hitspeaker-build.properties") {
         expand "devBuild": devBuild, "version": project.version
@@ -47,15 +46,16 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 25
+    options.release = 21
     options.encoding = 'UTF-8'
+    // 1.21.11 的 Mojang 映射相对较新，参数名不存在时用 argN 占位避免编译失败
     options.compilerArgs << '-parameters'
 }
 
 java {
     withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 jar {
